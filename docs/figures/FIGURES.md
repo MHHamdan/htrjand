@@ -1,6 +1,6 @@
 # HTR-JAND figures (`docs/figures/`)
 
-> **In this repository.** Shipped: `architecture.{png,svg,pdf}`, `student_comparison.{png,svg}`, `decoding_ablation.{png,svg}`, `pipeline.png` and `attention.png` (IAM line images only; IAM Handwriting Database, Marti & Bunke 2002, CC BY-NC 4.0, non-commercial research illustration), `qualitative_examples_readme.png` (IAM, CC BY-NC 4.0, and Bentham, CC BY 4.0, with the attribution footer). Not shipped: `qualitative.*` and `qualitative_caption.txt` (Saint Gall / Washington images; IAM-HistDB terms forbid redistribution), the other PDF/SVG variants and the data JSONs; `results/qualitative_examples.json` is excluded (per-sample transcriptions). The figure scripts write to `docs/figures/`.
+> **In this repository.** Shipped: `architecture.{png,svg,pdf}`, `student_comparison.{png,svg}`, `decoding_ablation.{png,svg}`, `pipeline.png` and `attention.png` (IAM line images only; IAM Handwriting Database, Marti & Bunke 2002, CC BY-NC 4.0, non-commercial research illustration), `qualitative_examples_readme.png` (IAM, CC BY-NC 4.0, and Bentham, CC BY 4.0, with the attribution footer); `char_frequency.png` and `confusion.png` (no images); `kd_framework.png` (IAM and RIMES, CC BY-NC 4.0, Bentham, CC BY 4.0, and one synthetic line); `attention_lines.png`, `ctc_alignment.png` and `attention_animation.gif` (IAM only, CC BY-NC 4.0). Not shipped: `dataset_samples.*` (Saint Gall and Washington lines). Not shipped: `qualitative.*` and `qualitative_caption.txt` (Saint Gall / Washington images; IAM-HistDB terms forbid redistribution), the other PDF/SVG variants and the data JSONs; `results/qualitative_examples.json` is excluded (per-sample transcriptions). The figure scripts write to `docs/figures/`.
 
 **Licensing** (`docs/audit_2026_10/LICENSING.md`):
 * IAM and RIMES are CC BY-NC 4.0. They are acceptable in a non-commercial research README if
@@ -36,6 +36,12 @@ CUDA_VISIBLE_DEVICES=0 python scripts/attention_activations.py   # results/atten
 python scripts/fig_attention.py                       # attention.*
 python scripts/verify_architecture.py                 # architecture_shapes.json
 python scripts/fig_architecture.py                    # architecture.*
+python scripts/fig_dataset_samples.py                 # dataset_samples.* (paper only: IAM-HistDB lines)
+python scripts/fig_char_frequency.py                  # char_frequency.*, char_frequency.json
+python scripts/fig_kd_framework.py                    # kd_framework.* (reads architecture_shapes.json)
+python scripts/fig_attention_lines.py                 # attention_lines.* (reads the attention .npz)
+python scripts/fig_confusion.py                       # confusion.*, confusion.json
+python scripts/fig_ctc_alignment.py                   # ctc_alignment.*, attention_animation.gif
 ```
 Shared helpers: `scripts/refined_figs_common.py`. It holds the artifact ids, the Levenshtein
 alignment, the validation-path rule and the style hook.
@@ -160,3 +166,19 @@ alignment, the validation-path rule and the style hook.
   > synthetic lines are mixed in, and an auxiliary CTC head on the CNN columns is trained with δ = 0.1.
   > Decoding uses greedy CTC or prefix beam search with an external character n-gram LM, optionally
   > followed by a gated T5-small corrector. Both run outside the network.
+
+---
+
+## Data, distillation, error and alignment figures (built from the released models)
+Each script's docstring states its selection rule and sources; every number is read from result files.
+* `dataset_samples` — one test line per corpus (reference length closest to the corpus median) and synthetic
+  line 4 of `synth/synth_120k_128x1632.hdf5`. Contains Saint Gall and Washington images: paper only.
+* `char_frequency` — character counts of the training transcriptions per corpus (Saint Gall: normalized labels).
+* `kd_framework` — Teacher (`c128_syn_teacher_s1`) and distilled Student (`c128_student_kd_s1`) with their
+  `train_args` (τ, α, γ, δ, synthetic share); thumbnails: IAM test 22, RIMES test 22, Bentham test 65, synthetic 4.
+* `attention_lines` — IAM test lines 13, 193 and 1431 (lowest, median, highest greedy CER among the stored
+  handwritten lines of `attention_activations.py`, excluding 1531 and 1849): MHSA weight received per frame,
+  Proxima weights and greedy emissions at their frames.
+* `confusion` — character confusions of the seed-1 Student with the combined LM over the IAM and RIMES test sets.
+* `ctc_alignment` and `attention_animation.gif` — CTC posteriors of IAM test line 193 and, per greedy emission,
+  the MHSA weights of the emitting frame.
