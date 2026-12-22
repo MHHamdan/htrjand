@@ -9,6 +9,8 @@ M. Hamdan, A. Rahiche, M. Cheriet (ÉTS Montréal). Manuscript under review.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MHHamdan/htrjand/blob/main/notebooks/HTR_JAND_Demo.ipynb)
 [![Models](https://img.shields.io/badge/%F0%9F%A4%97%20models-MHamdan%2Fhtrjand-yellow)](https://huggingface.co/MHamdan/htrjand-student)
+[![DOI code](https://zenodo.org/badge/DOI/10.5281/zenodo.25511988.svg)](https://doi.org/10.5281/zenodo.25511988)
+[![DOI models](https://zenodo.org/badge/DOI/10.5281/zenodo.25511996.svg)](https://doi.org/10.5281/zenodo.25511996)
 
 ## Try HTR-JAND
 
@@ -266,7 +268,18 @@ forensic, identity, medical or other high-stakes decisions.
   year   = {2026},
   note   = {Manuscript under review}
 }
+@software{hamdan2026htrjand_code,
+  title     = {{HTR-JAND}: Handwritten Text Recognition with Joint Attention Network and Knowledge Distillation (code, v1.0)},
+  author    = {Hamdan, Mohammed and Rahiche, Abderrahmane and Cheriet, Mohamed},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {v1.0},
+  doi       = {10.5281/zenodo.25511988}
+}
 ```
+
+The trained models (all five Hugging Face repositories at tag `v1.0`) are archived at
+[doi:10.5281/zenodo.25511996](https://doi.org/10.5281/zenodo.25511996).
 
 ## License
 

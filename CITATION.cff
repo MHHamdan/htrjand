@@ -3,6 +3,14 @@ message: "If you use this software or the released models, please cite the HTR-J
 title: "HTR-JAND: Handwritten Text Recognition with Joint Attention Network and Knowledge Distillation"
 type: software
 version: "1.0.0"
+doi: "10.5281/zenodo.25511988"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25511988"
+    description: "Archived code, v1.0"
+  - type: doi
+    value: "10.5281/zenodo.25511996"
+    description: "Archived trained models, v1.0"
 license: MIT
 repository-code: "https://github.com/MHHamdan/htrjand"
 authors:
