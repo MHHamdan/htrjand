@@ -21,8 +21,6 @@ from htrjand import release as REL  # noqa: E402
 
 CORPORA = ["iam", "rimes", "bentham", "saintgall", "washington"]
 NAME = dict(iam="IAM", rimes="RIMES", bentham="Bentham", saintgall="Saint Gall", washington="Washington")
-DATASET_FREE = ["IAM Handwriting Database (lines, FKI writer-independent split)", "RIMES (ICDAR 2011 lines)",
-                "Bentham Dataset R0 (ICFHR 2014 HTRtS)", "Saint Gall (IAM-HistDB)", "Washington (IAM-HistDB, cv1)"]
 DATA_LICENCES = """| corpus | licence / terms | required citation |
 |---|---|---|
 | IAM | CC BY-NC 4.0 (non-commercial research), https://zenodo.org/records/19003721 | U. Marti, H. Bunke, "The IAM-database: An English Sentence Database for Off-line Handwriting Recognition", IJDAR 5:39-46, 2002, doi:10.1007/s100320200071 |
@@ -100,10 +98,6 @@ def f2(x):
     return "—" if x is None else f"{x:.2f}"
 
 
-def yaml_list(xs):
-    return "\n".join(f"  - {x}" for x in xs)
-
-
 def model_index(name, rows):
     """rows: (corpus, metric name, value %)."""
     out = [f"model-index:", f"- name: {name}", "  results:"]
@@ -158,8 +152,6 @@ tags:
 - ocr
 - ctc
 - knowledge-distillation
-datasets:
-{yaml_list(DATASET_FREE)}
 {model_index(repo, mi_rows)}
 ---
 
