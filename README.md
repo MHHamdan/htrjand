@@ -9,13 +9,12 @@ M. Hamdan, A. Rahiche, M. Cheriet (ÉTS Montréal). Manuscript under review.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MHHamdan/htrjand/blob/main/notebooks/HTR_JAND_Demo.ipynb)
 [![Models](https://img.shields.io/badge/%F0%9F%A4%97%20models-MHamdan%2Fhtrjand-yellow)](https://huggingface.co/MHamdan/htrjand-student)
-[![Demo](https://img.shields.io/badge/%F0%9F%A4%97%20Space-live%20demo-blue)](https://huggingface.co/spaces/MHamdan/htrjand-demo)
 
 ## Try HTR-JAND
 
 | | |
 |---|---|
-| Interactive demo | [Hugging Face Space](https://huggingface.co/spaces/MHamdan/htrjand-demo): drop a handwritten **line** image |
+| Interactive demo | Gradio app, run locally: `pip install -r requirements-demo.txt && python app.py`; drop a handwritten **line** image |
 | Notebook | [Open in Colab](https://colab.research.google.com/github/MHHamdan/htrjand/blob/main/notebooks/HTR_JAND_Demo.ipynb): install, download the model, transcribe your own line |
 | Recommended model | [`MHamdan/htrjand-student`](https://huggingface.co/MHamdan/htrjand-student), variant `general` (five-corpus Student, seed 1) |
 | Locally | `pip install git+https://github.com/MHHamdan/htrjand.git` then `htrjand-predict --image your_line.png` |
