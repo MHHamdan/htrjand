@@ -155,6 +155,10 @@ print(r.text, r.confidence)
 
 Gradio app: `pip install -r requirements-demo.txt && python app.py`.
 
+Every download is pinned to the Hub tag `v1.0` (the weights behind the paper's numbers) and checked against the
+SHA-256 in `config.json`; pass `--revision` / `revision=` or set `HTRJAND_REVISION` to load another revision. After
+the first run the files are cached, and `HF_HUB_OFFLINE=1` runs without network access.
+
 ## Data preparation
 
 The benchmark corpora are licensed and are **not** distributed here. Obtain IAM, RIMES, Bentham, Washington and

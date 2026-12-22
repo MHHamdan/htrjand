@@ -103,7 +103,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=os.path.join(ROOT, "synth"))
     ap.add_argument("--text-source", default=REL.DEFAULT_CHARLM, help="Hub repo id or local directory of the LM repo")
-    ap.add_argument("--revision", default=None)
+    ap.add_argument("--revision", default=REL.HUB_REVISION)
     ap.add_argument("--fonts-only", action="store_true")
     ap.add_argument("--text-only", action="store_true")
     ap.add_argument("--limit", type=int, default=None, help="first N fonts only (tests)")

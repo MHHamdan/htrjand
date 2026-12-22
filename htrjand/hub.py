@@ -33,7 +33,7 @@ from . import decode as Dec
 from .inference import (NotALineError, char_confidences, frame_confidence, prepare_line)
 from .models import HTRJAND
 
-from .release import DEFAULT_CHARLM, DEFAULT_MODEL as DEFAULT_REPO, DEFAULT_T5 as DEFAULT_T5_REPO  # noqa: E402
+from .release import DEFAULT_CHARLM, DEFAULT_MODEL as DEFAULT_REPO, DEFAULT_T5 as DEFAULT_T5_REPO, HUB_REVISION  # noqa: E402
 
 CONFIG_FORMAT = "htrjand/1"
 LANG_OF_CORPUS = dict(iam="en", rimes="fr", bentham="en", saintgall="la", washington="en")
@@ -72,12 +72,13 @@ def resolve(name_or_path, variant=None, revision=None, cache_dir=None, token=Non
     except ImportError as e:
         raise ImportError("loading from the Hugging Face Hub needs `pip install huggingface_hub`") from e
     variant = variant or "general"
+    revision = revision or HUB_REVISION
     root = snapshot_download(repo_id=name_or_path, revision=revision, cache_dir=cache_dir, token=token,
                              local_files_only=local_files_only,
                              allow_patterns=[f"{variant}/*", "README.md", *extra_patterns])
     vdir = os.path.join(root, variant)
     if not os.path.exists(os.path.join(vdir, "config.json")):
-        raise FileNotFoundError(f"{name_or_path}@{revision or 'main'}: no variant {variant!r}")
+        raise FileNotFoundError(f"{name_or_path}@{revision}: no variant {variant!r}")
     return root, vdir
 
 
@@ -89,7 +90,8 @@ def fetch(repo_root, rel, hub_id=None, revision=None, cache_dir=None, token=None
     if hub_id is None:
         raise FileNotFoundError(p)
     from huggingface_hub import hf_hub_download
-    return hf_hub_download(repo_id=hub_id, filename=rel, revision=revision, cache_dir=cache_dir, token=token)
+    return hf_hub_download(repo_id=hub_id, filename=rel, revision=revision or HUB_REVISION, cache_dir=cache_dir,
+                           token=token)
 
 
 @dataclass
@@ -204,7 +206,8 @@ class HTRJANDModel:
         if local:
             return os.path.join(local, s["lm_file"])
         from huggingface_hub import hf_hub_download
-        return hf_hub_download(repo_id=hub, filename=s["lm_file"], cache_dir=self.cache_dir, token=self.token)
+        return hf_hub_download(repo_id=hub, filename=s["lm_file"], revision=HUB_REVISION, cache_dir=self.cache_dir,
+                               token=self.token)
 
     def load_lm(self, corpus=None, path=None):
         if path is None:

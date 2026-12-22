@@ -12,6 +12,7 @@ REPO_PREFIX = os.environ.get("HTRJAND_REPO_PREFIX", "htrjand")
 WORK_NAME = "HTR-JAND"                                # how the cards and the demo name the work
 WORK_DESCRIPTION = "HTR-JAND"
 RELEASE_VERSION = "v1.0"
+HUB_REVISION = os.environ.get("HTRJAND_REVISION", RELEASE_VERSION)  # Hub tag every download defaults to
 SOURCE_COMMIT = "v1.0"                               # public release tag of GITHUB_REPO holding this code
 PRIVATE_SOURCE_COMMIT = ("ebbfbcd (code and results), a30a640 (audits, controls), 0fc8721 (figures) "
                          "in the private research repository")

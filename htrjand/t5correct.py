@@ -35,7 +35,9 @@ def _resolve(name_or_path, revision=None, cache_dir=None, token=None):
     if os.path.isdir(name_or_path):
         return os.path.abspath(name_or_path)
     from huggingface_hub import snapshot_download
-    return snapshot_download(repo_id=name_or_path, revision=revision, cache_dir=cache_dir, token=token)
+    from .release import HUB_REVISION
+    return snapshot_download(repo_id=name_or_path, revision=revision or HUB_REVISION, cache_dir=cache_dir,
+                             token=token)
 
 
 def load_lexicon(path):
@@ -81,7 +83,9 @@ class T5Corrector:
         if self.resources and os.path.isdir(self.resources):
             return os.path.join(self.resources, rel)
         from huggingface_hub import hf_hub_download
-        return hf_hub_download(repo_id=self.resources, filename=rel, cache_dir=self.cache_dir, token=self.token)
+        from .release import HUB_REVISION
+        return hf_hub_download(repo_id=self.resources, filename=rel, revision=HUB_REVISION, cache_dir=self.cache_dir,
+                               token=self.token)
 
     def lexicon(self, corpus):
         lang = LEX_LANG[corpus]

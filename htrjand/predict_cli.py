@@ -32,7 +32,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--variant", default="general")
-    ap.add_argument("--revision", default=None, help="Hub revision (branch, tag or commit)")
+    ap.add_argument("--revision", default=None, help="Hub revision (branch, tag or commit; default: the release tag)")
     ap.add_argument("--image", nargs="+", required=True, help="PNG / JPG / JPEG line image(s) or a directory")
     ap.add_argument("--decoder", default="greedy", choices=("greedy", "lm"))
     ap.add_argument("--t5", action="store_true", help="gated T5 refinement of the decoder output")
